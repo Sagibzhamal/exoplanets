@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Exoplanet Visualizer — Host star / Rogue mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <h1>Hello world!</h1>
+
+  <div class="app">
+    <aside class="controls">
+      <h1>Exoplanet Visualizer</h1>
+
+      <div class="row">
+        <label class="switch-label">
+          <input id="hasStar" type="checkbox" checked />
+          <span>Has Host Star</span>
+        </label>
+      </div>
+      <div class="row">
+        <label>Radius (R⊕): <span id="radiusValue">1.0</span></label>
+        <input id="radius" type="range" min="0.3" max="20" step="0.1" value="1.0" />
+      </div>
+
+      <div class="row star-mode">
+        <label>Albedo: <span id="albedoValue">0.30</span></label>
+        <input id="albedo" type="range" min="0.05" max="1" step="0.01" value="0.30" />
+      </div>
+
+      <div class="row star-mode">
+        <label>Semi-axis (a, AU): <span id="aValue">0.30</span></label>
+        <input id="a" type="range" min="0.01" max="10" step="0.01" value="0.30" />
+      </div>
+
+      <div class="row star-mode">
+        <label>Eccentricity (e): <span id="eValue">0.10</span></label>
+        <input id="e" type="range" min="0" max="0.9" step="0.01" value="0.10" />
+      </div>
+
+      <!-- shown when no star -->
+      <div class="row rogue-mode hidden">
+        <label>Inner T (K): <span id="intTempValue">300</span></label>
+        <input id="intTemp" type="range" min="50" max="3000" step="10" value="300" />
+      </div>
+
+      <div class="row">
+        <small class="notes">
+          The switch <strong>Has Host Star</strong> turns on/off the star and orbital visualization.
+          If there's no star, the planet displays thermal glow(rogue planet).
+        </small>
+      </div>
+    </aside>
+
+    <main class="visual">
+      <canvas id="canvas" width="760" height="760"></canvas>
+      <div class="caption" id="caption">Host star: ON — orbiting system</div>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
